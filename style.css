@@ -1,0 +1,258 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  margin: 0;
+  padding: 0;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+header {
+  background: #222;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  animation: slideDown 0.6s ease;
+}
+
+main {
+  padding: 1rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 1rem;
+  animation: fadeUp 0.6s ease;
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+form select, 
+form input, 
+form button {
+  padding: 0.6rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+form select:focus,
+form input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.4);
+  transform: scale(1.02);
+}
+
+form button {
+  background: #007bff;
+  color: white;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+form button:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+form button:active {
+  transform: scale(0.97);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  animation: fadeIn 0.8s ease;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 0.6rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+th {
+  background: #f8f9fa;
+}
+
+td[contenteditable="true"] {
+  background: #ffffe0;
+  transition: background 0.3s ease;
+}
+
+button.action {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+button.delete {
+  background: #dc3545;
+  color: white;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+}
+
+button.delete:hover {
+  background: #b02a37;
+  transform: scale(1.05);
+}
+
+button.delete:active {
+  transform: scale(0.95);
+}
+
+td img {
+  border-radius: 6px;
+  background: #f8f9fa;
+  padding: 3px;
+}
+
+/* ============================= */
+/* 📱 VERTICAL MOBILE APP LAYOUT */
+/* ============================= */
+@media (max-width: 768px) {
+  body {
+    background: #fff;
+  }
+
+  header {
+    padding: 0.8rem;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+  }
+
+  main {
+    padding: 0.5rem;
+  }
+
+  .card {
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    padding: 1rem;
+  }
+
+  /* Make forms vertical */
+  form {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  form select,
+  form input,
+  form button {
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.8rem;
+  }
+
+  form button {
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+
+  /* Table becomes stacked vertical cards */
+  table, thead, tbody, th, td, tr {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    background: #fff;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    animation: fadeUp 0.5s ease;
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    border-bottom: 1px solid #eee;
+    padding: 0.6rem 0;
+    font-size: 0.95rem;
+  }
+
+  td:last-child {
+    border-bottom: none;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #444;
+    flex: 1;
+    margin-right: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.1rem;
+  }
+
+  .card h2 {
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  button,
+  form button {
+    font-size: 0.95rem;
+    padding: 0.9rem;
+  }
+
+  td {
+    font-size: 0.9rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  td::before {
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+}
+
+/* ============================= */
+/* 🎬 Animations */
+/* ============================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Printing Shop Sales Record</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1> VB Printing Sales Record</h1>
+  </header>
+
+  <main>
+    <!-- Regular Sales -->
+    <section class="card">
+      <h2>Add Print</h2>
+      <form id="saleForm">
+        <select id="product" required>
+  <option value="">-- Select Product --</option>
+  <option value="Photocopy (B/W)" data-img="images/photocopy.png">📄 Photocopy (B/W) (GH₵ 1.00)</option>
+  <option value="Photocopy (Color)" data-img="images/photocopy.png">📄 Photocopy (Color) (GH₵ 1.50)</option>
+  <option value="Printing (B/W)" data-img="images/print_bw.png">🖨️ Printing (B/W) (GH₵ 1.50)</option>
+  <option value="Printing (Color)" data-img="images/print_bw.png">🖨️ Printing (Color) (GH₵ 2.00)</option>
+  <option value="Art Paper (B/W)" data-img="images/print_color.png"> Art Paper (B/W) (GH₵ 2.00)</option>
+  <option value="Art Paper (Color)" data-img="images/print_color.png"> Art Paper (Color) (GH₵ 2.50)</option>
+  <option value="Lamination A4" data-img="images/lamination.png"> Lamination A4 (GH₵ 5.00)</option>
+  <option value="Lamination A3" data-img="images/lamination.png"> Lamination A3 (GH₵ 10.00)</option>
+  <option value="Envelope" data-img="images/binding.png">Envelope DL (GH₵ 2.00)</option>
+  <option value="Sublimation" data-img="images/binding.png">Sublimation (GH₵ 5.00)</option>
+  <option value="DTF (A3)" data-img="images/binding.png">DTF (A3) (GH₵ 11.00)</option>
+  <option value="DTF (A4)" data-img="images/binding.png">DTF (A4) (GH₵ 5.50)</option>
+</select>
+        <input type="number" id="quantity" placeholder="Quantity" min="1" required>
+        <button type="submit" class="btn btn-primary">➕ Add Sale</button>
+      </form>
+    </section>
+
+    <!-- Large Format Sales -->
+    <section class="card">
+      <h2>Add Large Format Printing</h2>
+      <form id="largeForm">
+        <select id="largeProduct" required>
+  <option value="">-- Select Product --</option>
+  <option value="One-way Vision" data-img="images/tarpaulin.png"> One-way Vision (GH₵ 7.00)</option>
+  <option value="Stiker" data-img="images/poster.png">📰 Sticker (GH₵ 2.80)</option>
+  <option value="Banner" data-img="images/banner.png">🏳️ Banner (GH₵ 3.00)</option>
+  <option value="Transparent sav" data-img="images/banner.png">🏳️Transparent sav (GH₵ 5.00)</option>
+  <option value="Reflective sav" data-img="images/banner.png">🏳️ Reflective sav (GH₵7.00)</option>
+</select>
+        <select id="material" required>
+          <option value="Glossy">Glossy</option>
+          <option value="Matte">Matte</option>
+        </select>
+        <input type="number" id="width" placeholder="Width (ft)" min="1" required>
+        <input type="number" id="height" placeholder="Height (ft)" min="1" required>
+        <button type="submit" class="btn btn-primary">➕ Add Large Job</button>
+      </form>
+      <p id="previewPrice" class="preview"></p>
+    </section>
+
+   <!-- Sales Table -->
+<section class="card">
+  <h2>Sales Table</h2>
+  <div class="actions">
+    <button id="exportPDF" class="btn btn-secondary">📄 Export as PDF</button>
+    <a href="account.html" class="btn btn-primary">⚙️ Account Settings</a>
+  </div>
+  <div class="table-container">
+    <table id="salesTable">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Details</th>
+          <th>Unit Price (GH₵)</th>
+          <th>Total (GH₵)</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="salesBody"></tbody>
+    </table>
+  </div>
+</section>
+
+
+    <!-- Summary -->
+    <section class="card summary">
+      <h2>📊 Sales Summary</h2>
+      <p><strong>Total Sales:</strong> <span id="totalItems">0</span></p>
+      <p><strong>Total Revenue:</strong> GH₵<span id="totalRevenue">0.00</span></p>
+    </section>
+  </main>
+
+  <!-- jsPDF + autoTable -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
